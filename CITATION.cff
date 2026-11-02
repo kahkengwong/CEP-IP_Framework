@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the CEP-IP paper below."
+title: "CEP-IP: An explainable framework for cell subpopulation identification in single-cell transcriptomics"
+type: software
+authors:
+  - family-names: Wong
+    given-names: Kah Keng
+    orcid: "https://orcid.org/0000-0001-7359-6202"
+    affiliation: "Department of Immunology, School of Medical Sciences, Health Campus, Universiti Sains Malaysia"
+repository-code: "https://github.com/kahkengwong/CEP-IP_Framework"
+license: MIT
+keywords:
+  - CEP-IP
+  - single-cell
+  - generalized additive model
+  - inflection point
+  - explainable machine learning
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Wong
+      given-names: Kah Keng
+      orcid: "https://orcid.org/0000-0001-7359-6202"
+  title: "CEP-IP: An explainable framework for cell subpopulation identification in single-cell transcriptomics"
+  journal: "Computer Methods and Programs in Biomedicine"
+  volume: 282
+  start: 109372
+  year: 2026
+  doi: "10.1016/j.cmpb.2026.109372"
