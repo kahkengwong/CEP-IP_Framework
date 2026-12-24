@@ -36,7 +36,7 @@
 ---
 
 ## Overview
-- Analysis of multiple scRNA-seq datasets using the **Seurat** package, followed by modeling of pairwise monotonic **GOI-DFGs** relationships via **generalized additive models (GAMs)** implemented in the **mgcv** package.
+- Analysis of multiple scRNA-seq and single-nucleus RNA-seq (snRNA-seq) datasets using the **Seurat** package, followed by modeling of pairwise monotonic **GOI-DFGs** relationships via **generalized additive models (GAMs)** implemented in the **mgcv** package.
 
 - The strength of each **GOI-DFGs module** relationship is quantified by **deviance explained (DE)**. This overall DE is then mapped to individual cells via **cell explanatory power (CEP)** classification, identifying **top-ranked explanatory power (TREP)** cells that strongly harbor the GOI-DFG signal.
 
@@ -44,7 +44,7 @@
 
 **Three GOI-DFG modules were tested by CEP-IP in this study:**
 1. **Prostate cancer (PCa) dataset** - *TRPM4*-Ribo module (7 dual-filtered ribosomal genes averaged as “Ribo”).
-2. **Allen human middle temporal gyrus (MTG) dataset** - *CARM1P1*-DFG module (validation).
+2. **Allen human middle temporal gyrus (MTG) dataset** (snRNA-seq; 15,928 nuclei) - *CARM1P1*-DFG module (validation).
 3. **Neftel glioblastoma multiforme (GBM) dataset** - *FOXM1*-DFG module (validation).
 
 ---
@@ -68,7 +68,7 @@ The datasets used in this study are based on publicly available data as follows:
 **1. PCa dataset (GSE185344)**
 H.Y. Wong, Q. Sheng, A.B. Hesterberg, S. Croessmann, B.L. Rios, et al., Single cell analysis of cribriform prostate cancer reveals cell intrinsic and tumor microenvironmental pathways of aggressive disease, *Nat Commun*, 13 (2022) 6036. https://doi.org/10.1038/s41467-022-33780-1
  
-**2. Allen human middle temporal gyrus (MTG) dataset**
+**2. Allen human middle temporal gyrus (MTG) dataset (snRNA-seq)**
 R.D. Hodge, T.E. Bakken, J.A. Miller, K.A. Smith, E.R. Barkan, et al., Conserved cell types with divergent features in human versus mouse cortex, *Nature*, 573 (2019) 61-68. https://doi.org/10.1038/s41586-019-1506-7
  
 **3. Neftel glioblastoma multiforme (GBM) dataset**
@@ -130,7 +130,7 @@ Three processed Seurat objects are required to reproduce all analyses and are av
 ## Descriptions of the Scripts
 | No | Script File | Description |
 |------|------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1 | `Part_1_scRNAseq_preprocessing_` <br> `and_UMAP_clusters.r` | Preprocesses scRNA-seq data (PCa, MTG, GBM). Includes QC (gene/ribosomal/mitochondrial filtering, cell-cycle regression, doublet removal, batch correction) and UMAP clustering. |
+| 1 | `Part_1_scRNAseq_preprocessing_` <br> `and_UMAP_clusters.r` | Preprocesses scRNA-seq (PCa, GBM) and snRNA-seq (MTG) data. Includes QC (gene/ribosomal/mitochondrial filtering, cell-cycle regression, doublet removal, batch correction) and UMAP clustering. |
 | 2 | `Part_2_UMAP_Heatmap_Spearman-` <br> `Kendall's-matrix.r` | Visualizes GOI expression in UMAPs and computes Spearman-Kendall dual-filter correlation matrices for GOI-DFG identification. |
 | 3 | `Part_3.01_Mean_Expression_` <br> `Justifications.r` | Assesses internal reliability of gene sets (Cronbach's α, McDonald's ω, KMO) for downstream averaging into composite scores. |
 | 4 | `Part_3.02_Family_Distribution_` <br> `Analysis.r` | Performs GAM family diagnostics and selects optimal distribution. |
